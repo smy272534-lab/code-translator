@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُترجم الأكواد الذكي | Code Translator</title>
+
+  <!-- خطوط عربية وبرمجية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ملفات التنسيق -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/splash.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+  <!-- شاشة البداية مع أيقونات اللغات المتساقطة -->
+  <section id="splashScreen" class="splash-screen" aria-label="شاشة البداية">
+    <div id="fallingIconsLayer" class="falling-icons-layer" aria-hidden="true"></div>
+
+    <div class="splash-card">
+      <img src="assets/icons/logo.svg" alt="أيقونة مُترجم الأكواد" width="64" height="64" />
+      <h1 class="splash-title">مُترجم الأكواد الذكي</h1>
+      <p class="splash-subtitle">
+        حوّل أكوادك بين لغات البرمجة مع شرح واضح للفروقات الجوهرية والنقاط المهمة
+      </p>
+      <button id="enterAppBtn" type="button" class="btn-sapphire">
+        ابدأ التحويل الآن
+      </button>
+    </div>
+  </section>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div id="topbarFallingIcons" class="topbar-falling-layer" aria-hidden="true"></div>
+
+    <div class="brand-group">
+      <img src="assets/icons/logo.svg" alt="شعار الموقع" width="32" height="32" />
+      <span class="brand-name">مُترجم الأكواد الذكي</span>
+    </div>
+
+    <button id="replaySplashBtn" type="button" class="btn-ghost">
+     الرئيسيه
+    </button>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-container">
+    <!-- شريط التحكم واختيار اللغات -->
+    <section class="controls-bar" aria-label="إعدادات التحويل">
+      <div class="lang-selectors">
+        <label for="sourceLang" class="sr-only">اللغة المصدر</label>
+        <select id="sourceLang" class="lang-select">
+          <option value="cpp" selected>C++</option>
+          <option value="java">Java</option>
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="csharp">C#</option>
+        </select>
+
+        <button id="swapLangsBtn" type="button" class="btn-swap" title="تبديل اللغتين">
+          ⇄
+        </button>
+
+        <label for="targetLang" class="sr-only">اللغة الهدف</label>
+        <select id="targetLang" class="lang-select">
+          <option value="java" selected>Java</option>
+          <option value="cpp">C++</option>
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="csharp">C#</option>
+        </select>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <span id="statusBadge" class="status-badge">✓ تم التحويل بنجاح</span>
+        <button id="translateBtn" type="button" class="btn-sapphire">
+          تحويل الكود
+        </button>
+      </div>
+    </section>
+
+    <!-- محررا الكود -->
+    <section class="editors-grid" aria-label="محررات الأكواد">
+      <div class="editor-panel">
+        <div class="editor-header">
+          <span id="sourceEditorTitle" class="editor-title">الكود المصدر (C++)</span>
+          <button id="clearSourceBtn" type="button" class="btn-copy">مسح</button>
+        </div>
+        <textarea
+          id="sourceCode"
+          class="code-area"
+          spellcheck="false"
+          placeholder="اكتب أو الصق الكود هنا..."
+        ></textarea>
+      </div>
+
+      <div class="editor-panel">
+        <div class="editor-header">
+          <span id="targetEditorTitle" class="editor-title">الكود المحوّل (Java)</span>
+          <button id="copyTargetBtn" type="button" class="btn-copy">نسخ الكود</button>
+        </div>
+        <textarea
+          id="targetCode"
+          class="code-area"
+          spellcheck="false"
+          readonly
+          placeholder="سيظهر الكود المحوّل هنا بعد الضغط على زر التحويل..."
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- بطاقات شرح الفروقات والنقاط المهمة -->
+    <section class="analysis-grid" aria-label="تحليل الفروقات والنقاط المهمة">
+      <article class="info-card">
+        <h3>الفروقات الجوهرية بين الكودين</h3>
+        <ul id="differencesList" class="info-list">
+          <li>اضغط على <strong>تحويل الكود</strong> لعرض الفروقات البنيوية والبرمجية بين اللغتين.</li>
+        </ul>
+      </article>
+
+      <article class="info-card">
+        <h3>نقاط مهمة يجب الانتباه لها</h3>
+        <ul id="importantNotesList" class="info-list">
+          <li>ستظهر هنا الملاحظات المتعلقة بالذاكرة، الأنواع، التنفيذ، أو التنسيق.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- قسم نبذة عن المطور بتأثير الكتابة المباشرة -->
+    <section id="aboutMeSection" class="about-card" aria-label="نبذة عن المطور">
+      <div id="aboutFallingIcons" class="about-falling-layer" aria-hidden="true"></div>
+      <div class="about-header">
+        <h3 class="about-title">نبذة عني</h3>
+        <button id="replayTypingBtn" type="button" class="btn-copy">
+          عرض 
+        </button>
+      </div>
+      <p id="aboutTypingText" class="about-text typing-cursor">
+        ??????????????????????????????????
+      </p>
+    </section>
+  </main>
+
+  <!-- ملفات الجافاسكريبت -->
+  <script src="js/splash.js"></script>
+  <script src="js/translator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+:root {
+  /* الألوان الأساسية */
+  --bg-page: #F8FAFC;          /* أبيض ثلجي بارد */
+  --bg-surface: #FFFFFF;       /* أبيض نقي لمحررات الأكواد والبطاقات */
+  --border-fog: #E2E8F0;       /* رمادي ضبابي للإطارات والفواصل */
+
+  /* ألوان النصوص */
+  --text-primary: #0F172A;     /* كحلي داكن */
+  --text-secondary: #475569;   /* رمادي أردوازي */
+
+  /* ألوان التمييز والحالة */
+  --accent-sapphire: #1D4ED8;  /* أزرق ياقوتي عميق لزر التحويل */
+  --accent-sapphire-hover: #1E40AF;
+  --success-emerald: #059669;  /* أخضر زمردي هادئ لنجاح التحويل والنسخ */
+  --success-emerald-bg: #ECFDF5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Tajawal", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
